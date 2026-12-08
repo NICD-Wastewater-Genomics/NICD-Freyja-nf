@@ -24,7 +24,7 @@ process FREYJA_DEMIX {
     memory '16 GB'
 
     publishDir "${params.output}/demix", mode: 'copy'
-    errorStrategy {task.attempt <= maxRetries  ? 'retry' : 'ignore' }
+    errorStrategy {task.attempt <= task.maxRetries  ? 'retry' : 'ignore' }
     maxRetries 1
 
     input:
